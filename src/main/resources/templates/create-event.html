@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Create Event</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            width: 450px;
+            border-radius: 8px;
+        }
+        input, textarea, button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+        button {
+            background: #333;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Create New Event</h2>
+
+    <form action="/admin/create-event" method="post">
+
+        <label>Event Name:</label>
+        <input type="text" name="eventName" required>
+
+        <label>Event Date:</label>
+        <input type="date" name="eventDate" required>
+
+        <label>Event Location:</label>
+        <input type="text" name="location" required>
+
+        <label>Event Details:</label>
+        <textarea name="details" rows="4" required></textarea>
+
+        <button type="submit">Create Event</button>
+
+    </form>
+
+    <a href="/admin/events">Cancel</a>
+
+</div>
+
+</body>
+</html>

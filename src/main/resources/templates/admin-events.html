@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Dashboard</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            padding: 30px;
+        }
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+        }
+        th {
+            background: #eee;
+        }
+        button {
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+        .user {
+            padding: 8px;
+            background: #eee;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Event Management</h2>
+
+    <a href="/admin/create-event">
+        <button>Create New Event</button>
+    </a>
+
+    <br><br>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Event Name</th>
+            <th>Date</th>
+            <th>Location</th>
+            <th>View Users</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="event : ${events}">
+
+            <td th:text="${event.eventName}"></td>
+
+            <td th:text="${event.eventDate}"></td>
+
+            <td th:text="${event.location}"></td>
+
+            <td>
+                <a th:href="@{/admin/event-users/{id}(id=${event.id})}">
+                    <button>View Users</button>
+                </a>
+            </td>
+
+        </tr>
+        </tbody>
+    </table>
+
+    <div th:if="${event != null}">
+
+        <h3>
+            Users Registered for
+            <span th:text="${event.eventName}"></span>:
+        </h3>
+
+        <div th:each="booking : ${bookings}" class="user"
+             th:text="${booking.user.username}">
+        </div>
+
+        <p th:if="${#lists.isEmpty(bookings)}">
+            No users registered yet.
+        </p>
+
+    </div>
+
+    <br>
+
+    <a href="/logout">Log Out</a>
+
+</div>
+
+</body>
+</html>
