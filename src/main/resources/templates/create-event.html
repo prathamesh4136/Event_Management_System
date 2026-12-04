@@ -1,61 +1,124 @@
+
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <title>Create Event</title>
+
     <style>
         body {
-            font-family: Arial;
-            background: #f4f4f4;
+            font-family: Arial, sans-serif;
+            background-color: #f8f8f8;
             display: flex;
             justify-content: center;
-            padding-top: 50px;
-        }
-        .container {
-            background: white;
-            padding: 30px;
-            width: 450px;
-            border-radius: 8px;
-        }
-        input, textarea, button {
-            width: 100%;
-            padding: 10px;
-            margin: 10px 0;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
             box-sizing: border-box;
         }
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            width: 450px;
+            max-width: 100%;
+            border-radius: 6px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            box-sizing: border-box;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            font-size: 20px;
+            margin: 0 0 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            color: #555;
+            margin-top: 12px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 9px;
+            margin-top: 5px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+        }
+
+        input {
+            height: 34px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
         button {
-            background: #333;
-            color: white;
-            border: none;
+            width: 100%;
+            padding: 9px;
+            margin-top: 12px;
+            background-color: #dddddd;
+            color: #555555;
+            border: 1px solid #cccccc;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        button:hover {
+            background-color: #cccccc;
+        }
+
+        .cancel {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 12px;
+        }
+
+        .cancel a {
+            color: #555;
+            text-decoration: underline;
         }
     </style>
 </head>
+
 <body>
 
-<div class="container">
+    <div class="container">
 
-    <h2>Create New Event</h2>
+        <h2>Create New Event</h2>
 
-    <form action="/admin/create-event" method="post">
+        <form action="/admin/create-event" method="post">
 
-        <label>Event Name:</label>
-        <input type="text" name="eventName" required>
+            <label>Event Name:</label>
+            <input type="text" name="eventName" required>
 
-        <label>Event Date:</label>
-        <input type="date" name="eventDate" required>
+            <label>Event Date:</label>
+            <input type="date" name="eventDate" required>
 
-        <label>Event Location:</label>
-        <input type="text" name="location" required>
+            <label>Event Location:</label>
+            <input type="text" name="location" required>
 
-        <label>Event Details:</label>
-        <textarea name="details" rows="4" required></textarea>
+            <label>Event Details:</label>
+            <textarea name="details" rows="4" required></textarea>
 
-        <button type="submit">Create Event</button>
+            <button type="submit">Create Event</button>
 
-    </form>
+        </form>
 
-    <a href="/admin/events">Cancel</a>
+        <div class="cancel">
+            <a href="/admin/events">Cancel</a>
+        </div>
 
-</div>
+    </div>
 
 </body>
 </html>
